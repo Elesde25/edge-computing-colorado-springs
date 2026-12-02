@@ -261,6 +261,7 @@ footer a:hover{color:#fff}
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
 }
+.quote-section{background:var(--panel)}.quote-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(1.25rem,4vw,3rem);padding:clamp(1rem,4vw,2.5rem);background:var(--soft);border:1px solid var(--line);border-radius:1.25rem}.quote-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.quote-fields label{display:grid;gap:.25em;font-weight:700;font-size:.9rem}.quote-fields input,.quote-fields select,.quote-fields textarea{width:100%;min-width:0;border:1px solid var(--slate);border-radius:.5rem;background:var(--panel);color:var(--ink);font:inherit;font-size:1rem;min-height:2.75rem;padding:.6rem .7rem}.quote-fields textarea{resize:vertical}.quote-wide{grid-column:1/-1}.quote-hint{font-size:.875rem;color:var(--slate)}.quote-panel button{cursor:pointer}.quote-panel button:disabled{cursor:wait;opacity:.7}#quote-status{min-height:1.6em;font-weight:700}#quote{scroll-margin-top:6rem}.quote-panel :focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:760px){.quote-panel{grid-template-columns:1fr}}@media(max-width:500px){.quote-fields{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -291,7 +292,7 @@ footer a:hover{color:#fff}
       <h1>Computer repair<br />that <span class="hl">comes to you.</span></h1>
       <p>Edge Computing is a mobile repair service for phones, tablets, PCs, custom gaming builds and car audio — across Colorado Springs and surrounding communities. Before you give your whole paycheck to NerdSquad, call or message us today to find out what Edge can do for You!</p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-ghost" onclick="openScheduleModal()" style="background:rgba(0,0,0,.18);border-color:var(--neon-blue);color:#fff;">Schedule mobile service</button>
+        <a class="btn btn-primary" href="#quote">Request a quote</a>
         <a class="btn btn-ghost" href="https://www.facebook.com/EdgeComputingColorado" target="_blank" rel="noopener">Message on Facebook</a>
       </div>
       <div class="hero-meta">
@@ -337,18 +338,18 @@ footer a:hover{color:#fff}
     <div class="section-head reveal">
       <span class="eyebrow">Services</span>
       <h2 class="section-title">Specialist repair work for the devices you actually use.</h2>
-      <p class="section-lead">We handle the devices you actually use — phones, tablets, laptops, gaming PCs, car audio. We don't do everything; we focus on what matters to everyday people. Every job starts with a quick diagnosis and an upfront quote. You approve first, we work second.</p></p>
+      <p class="section-lead">We handle the devices you actually use — phones, tablets, laptops, gaming PCs, car audio. We don't do everything; we focus on what matters to everyday people. Every job starts with a quick diagnosis and an upfront quote. You approve first, we work second.</p>
     </div>
     <div class="services-grid">
       <article class="service-card reveal">
         <div class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4"/></svg></div>
         <h3>Cell phone repair</h3>
-        <p>Cracked screen? Dead battery? Won't charge? We fix the most common phone problems right on the spot — all with an upfront quote before we start.</p></p>
+        <p>Cracked screen? Dead battery? Won't charge? We fix the most common phone problems right on the spot — all with an upfront quote before we start.</p>
       </article>
       <article class="service-card reveal">
         <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="12" rx="1"/><path d="M8 20h8M12 15v5"/></svg></div>
         <h3>Tablet repair</h3>
-        <p>Same for tablets — screens, batteries, charging issues, or weird software glitches. We'll tell you if a part will actually work with your model before we order anything.</p></p>
+        <p>Same for tablets — screens, batteries, charging issues, or weird software glitches. We'll tell you if a part will actually work with your model before we order anything.</p>
       </article>
       <article class="service-card reveal">
         <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
@@ -483,7 +484,7 @@ footer a:hover{color:#fff}
     <div>
       <span class="eyebrow">Contact</span>
       <h2 class="section-title">Reach us the way that’s easiest for you.</h2>
-      <p class="section-lead">Give us a call, send us a Facebook message — we're monitoring both during business hours. Skip the email forms; this is faster.</p>
+      <p class="section-lead">Give us a call, send us a Facebook message — we're monitoring both during business hours. For a written request, use the quote form below.</p>
       <div class="contact-card">
         <h3>Edge Computing of Colorado Springs</h3>
         <p class="disclaimer">Mobile device &amp; computer repair · Owner-operated · 9 AM – 9 PM daily · Repairs on an attempted basis (no warranty)</p>
@@ -510,6 +511,31 @@ footer a:hover{color:#fff}
         <li>No fabricated reviews, claims or awards — ever</li>
         <li>Service stays local — Colorado Springs Front Range</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section id="quote" class="tight quote-section" aria-labelledby="quote-heading">
+  <div class="container">
+    <div class="quote-panel">
+      <div><span class="eyebrow">By appointment</span>
+      <h2 class="section-title" id="quote-heading">Request a repair quote</h2>
+      <p>Tell us what happened and where you’re located. We’ll respond with next steps. Sending a request does not book an appointment.</p>
+      <p><a href="tel:+17194074918">Call (719) 407-4918</a> or <a href="sms:+17194074918">send a text</a>. Southgate drop-off is by appointment only. Mobile service costs extra; we’ll quote the fee before you approve.</p></div>
+      <form id="repair-request" action="https://formspree.io/f/mgakvnjg" method="post" aria-describedby="quote-privacy">
+        <div class="quote-fields">
+          <label>Name <input name="name" autocomplete="name" required maxlength="100"></label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+          <label>Email (optional) <input name="email" type="email" autocomplete="email" maxlength="254"></label>
+          <label>Service ZIP code <input name="zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="80903"></label>
+          <label class="quote-wide">Service preference <select name="service_preference"><option value="">Not sure yet</option><option>Southgate drop-off (by appointment)</option><option>Mobile service (additional fee)</option></select></label>
+          <label class="quote-wide">Device make and model <input name="device" required maxlength="140" placeholder="Example: iPhone 13"></label>
+          <label class="quote-wide">What needs repair? <textarea name="issue" rows="3" required maxlength="1200"></textarea></label>
+        </div>
+        <p id="quote-privacy" class="quote-hint">Please don’t include passwords, payment details, or other sensitive information.</p>
+        <button type="submit" class="btn btn-primary">Send quote request</button>
+        <p id="quote-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -555,98 +581,6 @@ const observer = new IntersectionObserver((entries)=>{
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 // header safe-area paint handled by sticky body; ensure padding present
 </script>
-
-
-<!-- Appointment Modal -->
-<div id="schedule-modal-overlay" class="modal-overlay" aria-hidden="true">
-  <div class="modal-backdrop"></div>
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>Schedule a Visit</h3>
-        <button type="button" class="modal-close" onclick="closeScheduleModal()" aria-label="Close">&times;</button>
-      </div>
-      <form id="schedule-form" action="https://formspree.io/f/mgakvnjg" method="POST" onsubmit="handleScheduleSubmit(event)">
-        <div class="modal-body">
-          <p class="modal-subtitle">Tell us what you need — we'll get back to you within 30 minutes.</p>
-          
-          <div class="form-group">
-            <label for="sch-name">Name</label>
-            <input type="text" id="sch-name" name="name" required placeholder="Jane Doe">
-          </div>
-          
-          <div class="form-group">
-            <label for="sch-phone">Phone</label>
-            <input type="tel" id="sch-phone" name="phone" required placeholder="(719) 555-0123">
-          </div>
-          
-          <div class="form-group">
-            <label for="sch-email">Email (optional)</label>
-            <input type="email" id="sch-email" name="email" placeholder="jane@example.com">
-          </div>
-          
-          <div class="form-group full-width">
-            <label for="sch-service">What service do you need?</label>
-            <textarea id="sch-service" name="service" rows="4" required placeholder="E.g., iPhone screen replacement, laptop battery swap..."></textarea>
-          </div>
-          
-          <div class="form-group full-width">
-            <label for="sch-details">Additional details</label>
-            <textarea id="sch-details" name="details" rows="3" placeholder="Any other info we should know?"></textarea>
-          </div>
-        </div>
-        
-        <div class="modal-footer">
-          <button type="button" class="btn btn-ghost" onclick="closeScheduleModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Send Request</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-
-<script>
-function openScheduleModal(){ 
-  const modal = document.getElementById('schedule-modal-overlay');
-  modal.classList.add('modal-open');
-  modal.setAttribute('aria-hidden', 'false');
-  setTimeout(()=>document.getElementById('sch-name').focus(), 150);
-}
-
-function closeScheduleModal(){ 
-  const modal = document.getElementById('schedule-modal-overlay');
-  modal.classList.remove('modal-open');
-  modal.setAttribute('aria-hidden', 'true');
-}
-
-function handleScheduleSubmit(e){ 
-  e.preventDefault();
-  // In production, you'd send this to your backend or email service
-  const btn = e.target.querySelector('button[type="submit"]');
-  const originalText = btn.textContent;
-  
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-  
-  setTimeout(()=>{ 
-    alert('Thanks! We'll text you back within 30 minutes to confirm your appointment.');
-    closeScheduleModal();
-    e.target.reset();
-    btn.textContent = originalText;
-    btn.disabled = false;
-  }, 800);
-}
-
-// Close on backdrop click
-document.getElementById('schedule-modal-overlay').addEventListener('click', (e)=>{
-  if(e.target.classList.contains('modal-backdrop')) closeScheduleModal();
-});
-
-// Close on Escape key
-document.addEventListener('keydown', (e)=>{
-  if(e.key === 'Escape' && document.body.classList.contains('modal-open')) closeScheduleModal();
-});
-</script>
-
+<script src="assets/quote.js" defer></script>
 </body>
 </html>
