@@ -274,7 +274,11 @@ footer a:hover{color:#fff}
 .process .eyebrow{color:#a9f9cd}
 .process .step-num{color:#e1d4ff;background:#151828;border-color:#9381cb}
 .process .steps::before{background:#8c82a8}
-footer{background:#0a1020 linear-gradient(rgba(6,10,26,0.76),rgba(6,10,26,0.76)) center/cover no-repeat;background-image:linear-gradient(rgba(6,10,26,0.76),rgba(6,10,26,0.76)),url("assets/footer-neon.webp");}
+footer{--footer-band:clamp(2.5rem,8vw,7rem);position:relative;background:#0e0b1b;padding-block:calc(var(--footer-band) + 1.65rem) calc(var(--footer-band) + 1.5rem)}
+/* Keep the neon rails outside the text, even when it wraps onto more rows. */
+footer::before,footer::after{content:"";position:absolute;inset-inline:0;block-size:var(--footer-band);pointer-events:none;background-image:linear-gradient(rgba(6,10,26,.48),rgba(6,10,26,.48)),url("assets/footer-neon.webp");background-size:100% 100%,100% 270%;background-repeat:no-repeat}
+footer::before{inset-block-start:0;background-position:center,center top}
+footer::after{inset-block-end:0;background-position:center,center bottom}
 .footer-brand p,footer h5,.footer-bottom{color:#d7dbef}
 </style>
 </head>
