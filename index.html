@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9JZ4SFL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8" />
 <meta name="google-site-verification" content="wy7q6Zhf8vTm8FTgyWdrw6cAoE9clSbYoSFS4C_V3KQ" />
 <meta name="color-scheme" content="dark">
@@ -266,7 +274,7 @@ footer a:hover{color:#fff}
 
 .container > .push{min-height:1px}
 
-.quote-section{background:var(--panel)}.quote-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(1.25rem,4vw,3rem);padding:clamp(1rem,4vw,2.5rem);background:var(--soft);border:1px solid var(--line);border-radius:1.25rem}.quote-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.quote-fields label{display:grid;gap:.25em;font-weight:700;font-size:.9rem}.quote-fields input,.quote-fields select,.quote-fields textarea{width:100%;min-width:0;border:1px solid var(--slate);border-radius:.5rem;background:var(--panel);color:var(--ink);font:inherit;font-size:1rem;min-height:2.75rem;padding:.6rem .7rem}.quote-fields textarea{resize:vertical}.quote-wide{grid-column:1/-1}.quote-hint{font-size:.875rem;color:var(--slate)}.quote-panel button{cursor:pointer}.quote-panel button:disabled{cursor:wait;opacity:.7}#quote-status{min-height:1.6em;font-weight:700}#quote{scroll-margin-top:6rem}.quote-panel :focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:760px){.quote-panel{grid-template-columns:1fr}}@media(max-width:500px){.quote-fields{grid-template-columns:1fr}}
+.quote-section{background:var(--panel)}.quote-panel{padding:clamp(1rem,4vw,2.5rem);background:var(--soft);border:1px solid var(--line);border-radius:1.25rem;max-width:45rem}.quote-panel .btn{margin-top:.5rem}#quote{scroll-margin-top:6rem}.quote-panel :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .skip-link{position:absolute;top:-100vh;left:1rem;z-index:100;background:var(--panel);color:var(--ink);padding:.75rem 1rem}.skip-link:focus{top:.5rem}.site-nav{display:flex;gap:clamp(.65rem,2vw,1.5rem);align-items:center}.site-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:.91rem;font-weight:700}.site-nav a:hover{text-decoration:underline}.hdr-actions .tel{min-height:44px}.tel-secondary{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}.hero{min-height:0;padding:clamp(2.7rem,8vw,6.5rem) 0}.hero-grid{width:100%;align-items:center;gap:clamp(1.5rem,5vw,4rem);grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr)}.hero h1{font-size:clamp(2.3rem,4.85vw,4.5rem);max-width:18ch;font-weight:800;letter-spacing:-.04em}.hero h1 .hl{color:#c29afd}.hero p.eyebrow.hero-label{color:#a8ffc1;margin:0 0 1rem;font-size:.78rem;letter-spacing:.12em}.hero p.hero-copy{margin:0 0 1.35rem}.hero p.hero-hours{font-size:.84rem;margin:0}.hero-card{margin:0;padding:1rem;background:rgba(255,255,255,.075);border:1px solid rgba(216,190,255,.45);box-shadow:none}.hero-art{display:block;border-radius:11px;width:100%;height:auto;margin-bottom:.85rem}.hero-card ul{padding-left:1.2rem;list-style:disc;gap:.25rem}.hero-card li{display:list-item}.hero .btn-ghost{border-color:#b99be5}.hero :focus-visible{outline-color:#a8ffc1}.site-call{background:#68ff91;color:#07122b}.btn-primary{background:#5627a2;color:#fff}.service-card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm);color:var(--ink)}.service-card:hover{border-color:var(--accent);box-shadow:var(--shadow)}.service-card h3{color:var(--ink)}.service-card p{color:var(--slate)}.service-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;margin-top:.65rem;text-decoration:underline;text-underline-offset:.18em}footer h2{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#b5bad1;margin:0 0 12px}.hdr-row{min-width:0}.reveal{opacity:1;transform:none}#services,#area,#faq,#quote{scroll-margin-top:8rem}@media(max-width:880px){.hero-grid{grid-template-columns:1fr}.hero h1{max-width:22ch}.hero-card{display:none}.site-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;flex-wrap:wrap;gap:0 1rem}.hdr-row{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;padding:.5rem 0}.brand small{letter-spacing:.04em}}@media(max-width:430px){.brand{gap:.4rem;font-size:.89rem}.brand-mark{width:36px;height:36px;flex:none}.hdr-actions{gap:.35rem}.hdr-actions .tel{padding:.45rem .68rem}.site-nav a{font-size:.84rem}.hero h1{font-size:clamp(2rem,10vw,2.65rem)}.hero-actions{gap:.5rem}.hero .btn{padding:.65rem .75rem;min-height:44px}.hero p.hero-copy{font-size:.97rem}}
 
 /* Owner-supplied section art. Keep the original hero and quote section separate. */
@@ -319,7 +327,7 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
 <header class="hdr">
   <div class="container"><div class="hdr-row">
     <a class="brand" href="./"><span class="brand-mark"><img src="assets/edge-mark.jpg" alt="" width="44" height="44"></span><span>Edge Computing<small>Colorado Springs</small></span></a>
-    <nav class="site-nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#area">Service area</a><a href="#faq">FAQ</a><a href="#quote">Get a quote</a></nav>
+    <nav class="site-nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#area">Service area</a><a href="#faq">FAQ</a><a href="request-a-quote/">Get a quote</a></nav>
     <div class="hdr-actions"><a class="tel" href="tel:+17194074918">Call</a><a class="tel tel-secondary" href="sms:+17194074918">Text</a></div>
   </div></div>
 </header>
@@ -334,7 +342,7 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
       <div class="hero-actions">
         <a class="btn site-call" href="tel:+17194074918">Call (719) 407-4918</a>
         <a class="btn btn-ghost" href="sms:+17194074918">Text us</a>
-        <a class="btn btn-ghost" href="#quote">Request a quote</a>
+        <a class="btn btn-ghost" href="request-a-quote/">Request a quote</a>
       </div>
 <button class="edge-motion-toggle" type="button" data-edge-motion-toggle aria-pressed="true" hidden>Rainbow motion <span aria-hidden="true">on</span></button>
       <p class="hero-hours">9 AM–9 PM daily · No walk-ins</p>
@@ -495,7 +503,7 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
       </details>
       <details class="faq-item reveal">
         <summary>How do I get a quote?</summary>
-        <div class="ans"><a href="tel:+17194074918">Call</a>, <a href="sms:+17194074918">text</a>, or <a href="#quote">request a quote online</a>. Describe the device and symptoms.</div>
+        <div class="ans"><a href="tel:+17194074918">Call</a>, <a href="sms:+17194074918">text</a>, or <a href="request-a-quote/">request a quote online</a>. Describe the device and symptoms.</div>
       </details>
       <details class="faq-item reveal">
         <summary>What are your hours?</summary>
@@ -547,24 +555,11 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
 <section id="quote" class="tight quote-section" aria-labelledby="quote-heading">
   <div class="container">
     <div class="quote-panel">
-      <div><span class="eyebrow">By appointment</span>
+      <span class="eyebrow">By appointment</span>
       <h2 class="section-title" id="quote-heading">Request a repair quote</h2>
       <p>Tell us what happened and where you’re located. We’ll respond with next steps. Sending a request does not book an appointment.</p>
-      <p><a href="tel:+17194074918">Call (719) 407-4918</a> or <a href="sms:+17194074918">send a text</a>. Southgate drop-off is by appointment only. Mobile service costs extra.</p></div>
-      <form id="repair-request" action="https://formspree.io/f/mgakvnjg" method="post" aria-describedby="quote-privacy">
-        <div class="quote-fields">
-          <label>Name <input name="name" autocomplete="name" required maxlength="100"></label>
-          <label>Phone <input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
-          <label>Email (optional) <input name="email" type="email" autocomplete="email" maxlength="254"></label>
-          <label>Service ZIP code <input name="zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="80903"></label>
-          <label class="quote-wide">Service preference <select name="service_preference"><option value="">Not sure yet</option><option>Southgate drop-off (by appointment)</option><option>Mobile service (additional fee)</option></select></label>
-          <label class="quote-wide">Device make and model <input name="device" required maxlength="140" placeholder="Example: iPhone 13"></label>
-          <label class="quote-wide">What needs repair? <textarea name="issue" rows="3" required maxlength="1200"></textarea></label>
-        </div>
-        <p id="quote-privacy" class="quote-hint">Please don’t include passwords, payment details, or other sensitive information.</p>
-        <button type="submit" class="btn btn-primary">Send quote request</button>
-        <p id="quote-status" role="status" aria-live="polite" aria-atomic="true"></p>
-      </form>
+      <p>Southgate drop-off is by appointment only. Mobile service costs extra.</p>
+      <a class="btn btn-primary" href="request-a-quote/">Start your quote request</a>
     </div>
   </div>
 </section>
@@ -581,6 +576,8 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
       <ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li><a href="request-a-quote/">Get a quote</a></li>
+        <li><a href="privacy/">Privacy &amp; analytics</a></li>
         <li><a href="tel:+17194074918">Call now</a></li>
       </ul>
     </div>
@@ -605,6 +602,5 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 </script>
-<script src="assets/quote.js" defer></script>
 </body>
 </html>
