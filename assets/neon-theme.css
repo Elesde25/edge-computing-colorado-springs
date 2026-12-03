@@ -1,0 +1,129 @@
+/* Edge's dark canvas and prismatic accents, shared by every public page. */
+:root {
+  color-scheme: dark;
+  --edge-canvas: #0c0f22;
+  --edge-text: #f1eefb;
+  --edge-muted: #c6cae0;
+  --edge-panel: #17162d;
+  --edge-line: #605480;
+  --edge-focus: #a8ffc1;
+  --edge-link: #dfc8ff;
+  --edge-rainbow: linear-gradient(102deg, #ffacec, #ffcf9d, #fff19a, #b9ffab, #94f5ff, #d5b2ff, #ffacec);
+  --ink: var(--edge-text);
+  --slate: var(--edge-muted);
+  --panel: var(--edge-panel);
+  --soft: var(--edge-canvas);
+  --line: var(--edge-line);
+  --accent: var(--edge-link);
+}
+html { background: var(--edge-canvas); }
+body:not(.edge-service) .hdr { background: rgba(10, 13, 29, .96); }
+body:not(.edge-service) .quote-panel { background: #111025; }
+body:not(.edge-service) .quote-fields :is(input, select, textarea) {
+  background: #1b1931;
+  color: var(--edge-text);
+}
+body:not(.edge-service) .quote-fields ::placeholder { color: #b0b1cc; opacity: 1; }
+body:not(.edge-service) .contact-card .val { overflow-wrap: anywhere; }
+
+.edge-service {
+  background: var(--edge-canvas);
+  color: var(--edge-text);
+  font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+.edge-service header { background: #0a0d1d; border-color: #382e57; }
+.edge-service .masthead { border-block-end: 1px solid #51426c; }
+.edge-service .content {
+  background: #0c1021 linear-gradient(135deg, rgba(9, 12, 27, .93), rgba(19, 12, 36, .94)) center / cover no-repeat;
+  background-image: linear-gradient(135deg, rgba(9, 12, 27, .93), rgba(19, 12, 36, .94)), url("services-galaxy.webp");
+}
+.edge-service .cards article {
+  background: linear-gradient(155deg, #201b38, #13172d);
+  border-color: #665483;
+  box-shadow: 0 10px 25px -17px #6d4c9d;
+}
+.edge-service :is(.cards article p, .next p) { color: var(--edge-muted); }
+.edge-service .next { border-color: #61527b; }
+.edge-service footer { background: #0e0b1b; border-block-start: 1px solid #493467; }
+.edge-service .skip { color: var(--edge-text); background: #201b38; }
+
+/* Keep labels readable: glow around buttons, rainbow ink on ordinary links. */
+body :is(.btn, .hdr-actions .tel) {
+  --edge-button: #18142a;
+  color: #fff;
+  border: 1px solid #dbbfff;
+  background-color: var(--edge-button);
+  background-image: linear-gradient(var(--edge-button), var(--edge-button)), var(--edge-rainbow);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 240% 100%;
+  background-position: 0 0, 0 50%;
+  border-color: transparent;
+  text-decoration: none;
+  box-shadow: 0 0 .72rem rgba(180, 122, 255, .35);
+}
+body :is(.btn-primary, .site-call, .edge-service .btn.primary, .hdr-actions .tel:not(.tel-secondary)) {
+  --edge-button: #332055;
+  color: #fff;
+  box-shadow: 0 0 .95rem rgba(180, 122, 255, .48);
+}
+body :is(.hero .btn-ghost, .edge-service .btn.primary, .hdr-actions .tel):not(:disabled) { border-color: transparent; }
+body :is(.btn, .hdr-actions .tel):is(:hover, :focus-visible):not(:disabled) {
+  --edge-button: #302347;
+  background-color: var(--edge-button);
+  background-image: linear-gradient(var(--edge-button), var(--edge-button)), var(--edge-rainbow);
+  box-shadow: 0 0 .95rem rgba(167, 134, 255, .60);
+  transform: none;
+}
+body a[href]:not(.btn, .tel, .brand, .skip, .skip-link) {
+  color: var(--edge-link);
+  text-decoration-line: underline;
+  text-underline-offset: .2em;
+  text-decoration-color: #bd9eea;
+  font-weight: 700;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  body a[href]:not(.btn, .tel, .brand, .skip, .skip-link) {
+    background-image: var(--edge-rainbow);
+    background-size: 235% 100%;
+    background-position: 0 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 .55rem rgba(206, 164, 255, .20);
+  }
+}
+body :is(a, button):focus-visible {
+  outline: 2px solid var(--edge-focus);
+  outline-offset: 3px;
+}
+
+@keyframes edge-rainbow-ink { to { background-position: 100% 50%; } }
+@keyframes edge-rainbow-rim { 50% { background-position: 0 0, 100% 50%; } }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  body :is(.hero-actions .site-call, .edge-service .masthead .btn.primary) {
+    animation: edge-rainbow-rim 3.6s ease-in-out;
+  }
+  body :is(.btn, .hdr-actions .tel):is(:hover, :focus-visible):not(:disabled) {
+    animation: edge-rainbow-rim 4.4s ease-in-out;
+  }
+  body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):is(:hover, :focus-visible) {
+    animation: edge-rainbow-ink 2.2s ease-in-out alternate 2;
+  }
+}
+@media (forced-colors: active) {
+  body a[href]:not(.btn, .tel, .brand, .skip, .skip-link) {
+    background: none;
+    color: LinkText;
+    text-decoration-color: currentColor;
+    text-shadow: none;
+  }
+  body :is(.btn, .hdr-actions .tel, .hero .btn-ghost, .edge-service .btn.primary),
+  body :is(.btn, .hdr-actions .tel):is(:hover, :focus-visible):not(:disabled) {
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+    box-shadow: none;
+  }
+  body :is(a, button):focus-visible { outline-color: Highlight; }
+}
