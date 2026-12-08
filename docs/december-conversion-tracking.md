@@ -1,0 +1,6 @@
+# December 2026 conversion tracking
+Existing GTM container: GTM-PBSLP362. No new GA property or paid service was created.
+The website emits custom dataLayer events: click_to_call, click_to_text, quote_form_start, generate_lead (only after confirmed Formspree response), service_page_view (with service_category).
+In GTM Preview, confirm each custom event occurs once; inspect existing tags before adding new ones. If not already configured, add a Custom Event trigger using regex ^(click_to_call|click_to_text|quote_form_start|generate_lead|service_page_view)$ and an existing GA4 event tag using {{Event}} as the event name. Pass service_category only as a fixed data-layer variable for the service_page_view event. Do not send form values, link URLs containing phone numbers, or customer information. Review enhanced measurement for overlapping form events; only generate_lead is the confirmed quote conversion. Mark generate_lead as a key event in GA4 after validation.
+Suggested Business Profile URL (not changed here): https://elesde25.github.io/edge-computing-colorado-springs/?utm_source=google&utm_medium=organic&utm_campaign=business_profile
+Verify real Formspree delivery with an explicitly authorized test separately; do not count it as a real lead. GA4/GTM dashboard access and delivery were not verified during this source change.
