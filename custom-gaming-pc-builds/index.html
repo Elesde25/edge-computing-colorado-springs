@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PBSLP362"></script>
+<!-- Google Tag Manager: retain the existing container and initialize it before loading -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PBSLP362"></script>
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
@@ -29,6 +28,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Custom Gaming PC Builds","serviceType":"Custom Gaming PC Builds","url":"https://elesde25.github.io/edge-computing-colorado-springs/custom-gaming-pc-builds/","description":"Get a quote for a custom gaming PC in Colorado Springs. Share your budget, games and monitor, or ask about upgrading your current build.","provider":{"@type":"Organization","@id":"https://elesde25.github.io/edge-computing-colorado-springs/#business","name":"Edge Computing of Colorado Springs","telephone":"+17194074918","url":"https://elesde25.github.io/edge-computing-colorado-springs/"},"areaServed":["Colorado Springs","Monument","Security-Widefield","Fountain","Old Colorado City","Black Forest","Manitou Springs"]}</script>
 <link rel="stylesheet" href="../assets/neon-theme.css?v=2">
 <script src="../assets/neon-motion.js" defer></script>
+<link rel="stylesheet" href="../assets/contact-bar.css">
+<script src="../assets/conversion.js" defer data-service="custom-gaming-pc-builds"></script>
 </head>
 <body class="edge-service">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,5 +57,10 @@
 </div></section>
 </main>
 <footer><div class="wrap">Edge Computing of Colorado Springs · <a href="tel:+17194074918">(719) 407-4918</a> · <a href="../request-a-quote/">Get a quote</a> · <a href="../privacy/">Privacy &amp; analytics</a></div></footer>
+<nav class="edge-contact-bar" aria-label="Quick repair contact">
+  <a href="tel:+17194074918" class="edge-quick-call">Call</a>
+  <a href="sms:+17194074918" class="edge-quick-text">Text</a>
+  <a href="../request-a-quote/" class="edge-quick-quote">Quote</a>
+</nav>
 </body>
 </html>
