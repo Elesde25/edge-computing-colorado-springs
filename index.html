@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PBSLP362"></script>
+<!-- Google Tag Manager: retain the existing container and initialize it before loading -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PBSLP362"></script>
 <!-- End Google Tag Manager -->
 <meta charset="utf-8" />
 <meta name="google-site-verification" content="wy7q6Zhf8vTm8FTgyWdrw6cAoE9clSbYoSFS4C_V3KQ" />
@@ -320,6 +319,8 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
 </style>
 <link rel="stylesheet" href="assets/neon-theme.css?v=2">
 <script src="assets/neon-motion.js" defer></script>
+<link rel="stylesheet" href="assets/contact-bar.css">
+<script src="assets/conversion.js" defer></script>
 </head>
 <body>
 
@@ -337,8 +338,8 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
   <div class="container hero-grid">
     <div>
       <p class="eyebrow hero-label">Colorado Springs · By appointment</p>
-      <h1 id="main-title">Mobile phone, tablet &amp; computer repair in <span class="hl">Colorado Springs</span></h1>
-      <p class="hero-copy">Get help with a cracked screen, a failing battery, or a computer that won’t start. Choose appointment-only drop-off near Southgate or mobile service for an additional fee.</p>
+      <h1 id="main-title">Phone &amp; computer repair in <span class="hl">Colorado Springs</span></h1>
+      <p class="hero-copy">Broken screen, failing battery or computer trouble? Get straightforward repair options from a local technician. Arrange an appointment-only Southgate drop-off or request mobile service for an additional fee. Tablets welcome, too.</p>
       <div class="hero-actions">
         <a class="btn site-call" href="tel:+17194074918">Call (719) 407-4918</a>
         <a class="btn btn-ghost" href="sms:+17194074918">Text us</a>
@@ -541,13 +542,16 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
       </div>
     </div>
     <div class="banner">
-      <h3>Attempt basis, stated plainly.</h3>
+      <h3>Clear expectations. No surprise repairs.</h3>
+      <p>We’ll explain your repair options, parts requirements, pricing and known risks before you decide to proceed. Work begins only with your approval.</p>
+      <details id="repair-terms" class="repair-terms"><summary>Read full repair terms (no warranty)</summary>
       <p>Repairs are conducted on an "attempt" basis. Edge Computing will attempt the agreed-upon repairs to the best of their ability. However, some manufacturers put safeguards in place to try to prevent their devices from being serviced by third parties, which can, in rare cases, lead to further damage when repairs are attempted. Edge Computing will not be liable for any damages caused during attempted repairs.</p>
       <ul>
         <li>No warranty implied; repairs attempted only</li>
         
         <li>Service stays local — Colorado Springs Front Range</li>
       </ul>
+      </details>
     </div>
   </div>
 </section>
@@ -569,7 +573,7 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
   <div class="container">
     <div class="footer-brand">
       <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:500;letter-spacing:-.02em">Edge Computing of Colorado Springs</div>
-      <p>Phone, tablet, laptop, gaming PC, car audio — all fixed by appointment. We're a local operation without a fancy shop. Repairs are attempted, not guaranteed.</p>
+      <p>Phone, tablet, laptop, gaming PC, car audio — all serviced by appointment. We're a local operation without a fancy shop. Repairs are attempted, not guaranteed.</p>
     </div>
     <div>
       <h2>Navigate</h2>
@@ -593,7 +597,7 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
     </div>
     <div class="footer-bottom">
       <span>© <span id="yr">2026</span> Edge Computing of Colorado Springs. All rights reserved.</span>
-      <span>Repair services are attempted, not guaranteed. See repair terms above.</span>
+      <span>Repair services are attempted, not guaranteed. <a href="#repair-terms">Read full repair terms</a>.</span>
     </div>
   </div>
 </footer>
@@ -602,5 +606,10 @@ footer::after{inset-block-end:0;background-position:center,center bottom}
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 </script>
+<nav class="edge-contact-bar" aria-label="Quick repair contact">
+  <a href="tel:+17194074918" class="edge-quick-call">Call</a>
+  <a href="sms:+17194074918" class="edge-quick-text">Text</a>
+  <a href="request-a-quote/" class="edge-quick-quote">Quote</a>
+</nav>
 </body>
 </html>
