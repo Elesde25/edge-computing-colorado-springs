@@ -231,6 +231,25 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
   }
   .btn-primary::before { opacity: .4; }
   .tel::before { opacity: .5; }
+  .trust-grid::after,
+  .faq-item::after,
+  .quote-form::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 2px;
+    border-radius: inherit;
+    background-image: var(--rainbow);
+    background-size: 260% 100%;
+    background-position: 0% 50%;
+    opacity: .7;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
 }
 
 /* Rainbow phase drift, set by neon-motion.js */
@@ -251,6 +270,9 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
     animation: edge-rim var(--edge-cycle, 12s) ease-in-out var(--edge-delay, 0s) infinite alternate;
   }
   html[data-edge-motion="paused"] :is(.btn, .tel)::before { animation-play-state: paused; }
+  html[data-edge-motion] :is(.trust-grid, .faq-item, .quote-form)::after {
+    animation: edge-rim 16s ease-in-out -2.5s infinite alternate;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -723,6 +745,7 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
   pointer-events: none;
 }
 .trust-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
@@ -1155,6 +1178,7 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
   max-width: 52rem;
 }
 .faq-item {
+  position: relative;
   border: 1px solid rgba(198, 178, 255, .16);
   border-radius: 14px;
   background: rgba(8, 11, 22, .62);
@@ -1665,6 +1689,7 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
 .quote-intro a:hover { color: #fff; }
 
 .quote-form {
+  position: relative;
   scroll-margin-top: 7rem;
   padding: clamp(1.25rem, 4vw, 2.1rem);
   border: 1px solid rgba(198, 178, 255, .26);
@@ -1796,6 +1821,9 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
   }
   .btn::before,
   .tel::before,
+  .trust-grid::after,
+  .faq-item::after,
+  .quote-form::after,
   .service-card::before { display: none; }
   body a[href]:not(.btn, .tel, .brand, .skip, .skip-link) {
     background: none;
