@@ -577,6 +577,19 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
   .hero h1 .hl { color: var(--mint); }
 }
 
+.rainbow-word {
+  background-image: var(--rainbow);
+  background-size: 100% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .rainbow-word { color: var(--mint); -webkit-text-fill-color: currentColor; }
+}
+
 .hero-copy {
   max-width: 52ch;
   margin-bottom: 1.6rem;
@@ -1798,7 +1811,8 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
 }
 
 @media (forced-colors: active) {
-  .hero h1 .hl {
+  .hero h1 .hl,
+  .rainbow-word {
     background: none;
     -webkit-text-fill-color: currentColor;
     color: CanvasText;
