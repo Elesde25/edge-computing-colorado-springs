@@ -216,8 +216,8 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
   .tel::before {
     content: "";
     position: absolute;
-    inset: -1px;
-    padding: 1px;
+    inset: -2px;
+    padding: 2px;
     border-radius: inherit;
     background-image: var(--rainbow);
     background-size: 260% 100%;
