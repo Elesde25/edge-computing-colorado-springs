@@ -184,8 +184,36 @@ a:hover { color: #fff; }
 .btn-ghost { background: rgba(255, 255, 255, .03); }
 .btn svg { width: 17px; height: 17px; flex: 0 0 17px; }
 
+/* Rainbow ink on ordinary links. The motion stays on without a toggle. */
+body a[href]:not(.btn, .tel, .brand, .skip, .skip-link) {
+  background-image: var(--rainbow);
+  background-size: 235% 100%;
+  background-position: var(--edge-start, 0%) 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-decoration-color: rgba(201, 166, 255, .5);
+  text-shadow: 0 0 .55rem rgba(206, 164, 255, .18);
+}
+body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
+  text-shadow: 0 0 .8rem rgba(206, 164, 255, .38);
+}
+@keyframes edge-ink {
+  from { background-position: var(--edge-start, 0%) 50%; }
+  to { background-position: var(--edge-end, 100%) 50%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-edge-motion] body a[href][data-edge-phase]:not(.btn, .tel, .brand, .skip, .skip-link) {
+    animation: edge-ink var(--edge-cycle, 12s) ease-in-out var(--edge-delay, 0s) infinite alternate;
+  }
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  body a[href]:not(.btn, .tel, .brand, .skip, .skip-link) { color: var(--violet); }
+}
+
 @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
-  .btn::before {
+  .btn::before,
+  .tel::before {
     content: "";
     position: absolute;
     inset: -1px;
@@ -202,6 +230,7 @@ a:hover { color: #fff; }
     mask-composite: exclude;
   }
   .btn-primary::before { opacity: .4; }
+  .tel::before { opacity: .5; }
 }
 
 /* Rainbow phase drift, set by neon-motion.js */
@@ -218,10 +247,10 @@ a:hover { color: #fff; }
   to { background-position: var(--edge-end, 100%) 50%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-edge-motion] .btn::before {
+  html[data-edge-motion] :is(.btn, .tel)::before {
     animation: edge-rim var(--edge-cycle, 12s) ease-in-out var(--edge-delay, 0s) infinite alternate;
   }
-  html[data-edge-motion="paused"] .btn::before { animation-play-state: paused; }
+  html[data-edge-motion="paused"] :is(.btn, .tel)::before { animation-play-state: paused; }
 }
 
 /* --------------------------------------------------------------------------
@@ -406,6 +435,7 @@ a:hover { color: #fff; }
 
 .hdr-actions { display: flex; align-items: center; gap: .5rem; flex: 0 0 auto; }
 .tel {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1765,7 +1795,15 @@ a:hover { color: #fff; }
     box-shadow: none;
   }
   .btn::before,
+  .tel::before,
   .service-card::before { display: none; }
+  body a[href]:not(.btn, .tel, .brand, .skip, .skip-link) {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: LinkText;
+    text-decoration-color: currentColor;
+    text-shadow: none;
+  }
   :where(a, button, summary, input, select, textarea):focus-visible {
     outline-color: Highlight;
   }
