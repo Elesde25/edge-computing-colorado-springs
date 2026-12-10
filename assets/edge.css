@@ -231,6 +231,7 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
   }
   .btn-primary::before { opacity: .4; }
   .tel::before { opacity: .5; }
+  .hero-poster::after,
   .trust-grid::after,
   .faq-item::after,
   .quote-form::after {
@@ -270,7 +271,7 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
     animation: edge-rim var(--edge-cycle, 12s) ease-in-out var(--edge-delay, 0s) infinite alternate;
   }
   html[data-edge-motion="paused"] :is(.btn, .tel)::before { animation-play-state: paused; }
-  html[data-edge-motion] :is(.trust-grid, .faq-item, .quote-form)::after {
+  html[data-edge-motion] :is(.hero-poster, .trust-grid, .faq-item, .quote-form)::after {
     animation: edge-rim 16s ease-in-out -2.5s infinite alternate;
   }
 }
@@ -1821,6 +1822,7 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
   }
   .btn::before,
   .tel::before,
+  .hero-poster::after,
   .trust-grid::after,
   .faq-item::after,
   .quote-form::after,
