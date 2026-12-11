@@ -494,14 +494,14 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
     width: calc(100% + 1rem);
     margin-left: -.5rem;
     padding: .1rem .5rem .55rem;
-    gap: .1rem;
-    overflow-x: auto;
-    scrollbar-width: none;
+    gap: 0 .1rem;
+    flex-wrap: wrap;
+    overflow: visible;
     border-top: 1px solid rgba(255, 255, 255, .06);
   }
-  .site-nav::-webkit-scrollbar { display: none; }
-  .site-nav a { padding-inline: .5rem; font-size: .87rem; }
-  .nav-menu > summary { padding-inline: .5rem; font-size: .87rem; }
+  .site-nav a { min-height: 40px; padding-inline: .42rem; font-size: .82rem; }
+  .site-nav a::after { left: .42rem; right: .42rem; bottom: .5rem; }
+  .nav-menu > summary { min-height: 40px; padding-inline: .42rem; font-size: .82rem; }
   .nav-menu { position: static; }
   .nav-menu-panel {
     position: absolute;
@@ -519,6 +519,10 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
   .brand-name { font-size: .95rem; }
   .brand-sub { font-size: .58rem; letter-spacing: .14em; }
   .hdr-actions .tel { padding-inline: .8rem; font-size: .85rem; }
+  .site-nav { gap: 0; }
+  .site-nav a,
+  .nav-menu > summary { min-height: 38px; padding-inline: .28rem; font-size: .79rem; }
+  .site-nav a::after { left: .28rem; right: .28rem; bottom: .46rem; }
 }
 
 /* --------------------------------------------------------------------------
