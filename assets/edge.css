@@ -583,7 +583,7 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
 }
 
 .rainbow-word {
-  font-size: calc(1em + 2pt);
+  font-size: calc(1em + 4pt);
   background-image: var(--rainbow);
   background-size: 100% 100%;
   background-position: 0% 50%;
@@ -594,10 +594,6 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
 }
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
   .rainbow-word { color: var(--mint); -webkit-text-fill-color: currentColor; }
-}
-.rainbow-line {
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 .hero-copy {
