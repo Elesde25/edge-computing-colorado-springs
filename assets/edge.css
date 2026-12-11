@@ -234,7 +234,12 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
   .hero-poster::after,
   .trust-grid::after,
   .faq-item::after,
-  .quote-form::after {
+  .quote-form::after,
+  .svc-card::after,
+  .next-panel::after,
+  .banner::after,
+  .contact-card::after,
+  .quote-panel::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -271,7 +276,7 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
     animation: edge-rim var(--edge-cycle, 12s) ease-in-out var(--edge-delay, 0s) infinite alternate;
   }
   html[data-edge-motion="paused"] :is(.btn, .tel)::before { animation-play-state: paused; }
-  html[data-edge-motion] :is(.hero-poster, .trust-grid, .faq-item, .quote-form)::after {
+  html[data-edge-motion] :is(.hero-poster, .trust-grid, .faq-item, .quote-form, .svc-card, .next-panel, .banner, .contact-card, .quote-panel)::after {
     animation: edge-rim 16s ease-in-out -2.5s infinite alternate;
   }
 }
@@ -578,6 +583,7 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
 }
 
 .rainbow-word {
+  font-size: calc(1em + 2pt);
   background-image: var(--rainbow);
   background-size: 100% 100%;
   background-position: 0% 50%;
@@ -1105,6 +1111,12 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
 }
 .factor p { margin-top: .22rem; font-size: .9rem; color: var(--muted); }
 
+.banner,
+.contact-card,
+.quote-panel,
+.next-panel {
+  position: relative;
+}
 .banner {
   position: relative;
   overflow: hidden;
