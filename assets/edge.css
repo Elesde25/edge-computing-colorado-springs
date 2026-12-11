@@ -589,6 +589,10 @@ body a[href]:not(.btn, .tel, .brand, .skip, .skip-link):hover {
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
   .rainbow-word { color: var(--mint); -webkit-text-fill-color: currentColor; }
 }
+.rainbow-line {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
 .hero-copy {
   max-width: 52ch;
