@@ -68,12 +68,24 @@ Use UTM tags on links in social posts so Analytics shows which post brings visit
 
 ## 6. Measure what works (10 minutes a week)
 
-Set up these events in Google Tag Manager for the existing GA4 tag `G-2GDYK3FFQY`:
+The website now sends these events to the data layer (no personal data is sent):
 
-- click on `tel:` links (call)
-- click on `sms:` links (text)
-- view of `/request-a-quote/`
-- form submit success on the quote form (trigger on `#quote-status` text, or a custom event from `quote.js` later)
+| Event name | Fires when |
+| --- | --- |
+| `click_call` | Someone clicks a phone (`tel:`) link |
+| `click_text` | Someone clicks a text (`sms:`) link |
+| `click_quote` | Someone clicks a link to the quote page |
+| `quote_request_sent` | The quote form confirms the request was received |
+
+The code is in `assets/track.js` and `assets/quote.js`. To finish this step, open Google Tag Manager (container `GTM-PBSLP362`) and for each event:
+
+1. Create a trigger of type **Custom Event** with the exact event name from the table.
+2. Create a **Google Analytics: GA4 Event** tag with event name `call_click`, `text_click`, `quote_click` or `generate_lead`.
+3. Send it to `G-2GDYK3FFQY`, attach the matching trigger, and publish.
+
+Do not add form field values or other personal data to any tag.
+
+A printable one-page flyer is ready at `/flyer/`. Open it in a browser and use the Print button. The page is marked noindex, so search engines skip it.
 
 Each Monday, write down in a free spreadsheet:
 
@@ -94,6 +106,13 @@ Do more of what brings quote requests. Stop what brings nothing after 4 weeks.
 | Week 4 | Post post idea 1 on two channels. Review numbers. Reply to all reviews. |
 | Weeks 5–8 | One post per week. One short video per week. Ask every customer for a review. Add one new guide page. |
 | Weeks 9–12 | Contact 10 more local partners. Post post ideas 3 and 5. Add a second guide page. Check Analytics events and drop what does not work. |
+
+## Done on the website (no action needed)
+
+- Published `/repair-guide/`, `/guides/winter-phone-battery/`, `/guides/laptop-fan-loud/` and `/guides/back-up-phone/`, each with FAQ, breadcrumbs, internal links to the quote form and a sitemap entry.
+- Added `robots.txt`, dated `sitemap.xml`, link preview tags and structured data on all pages.
+- Added data layer tracking for calls, texts, quote clicks and quote form success.
+- Added a printable flyer at `/flyer/`.
 
 ## 8. Copy you can paste into free listings
 

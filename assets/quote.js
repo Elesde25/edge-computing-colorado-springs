@@ -24,6 +24,8 @@
       if (!response.ok || data?.ok !== true) throw new Error('Request not confirmed');
       form.reset();
       status.textContent = 'Request received. We’ll contact you to discuss the repair. This is not an appointment confirmation.';
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'quote_request_sent' });
     } catch {
       status.textContent = 'We couldn’t confirm delivery. Your details are still here. Try again or call (719) 407-4918.';
     } finally {
